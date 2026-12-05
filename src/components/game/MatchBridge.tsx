@@ -61,8 +61,8 @@ function MatchBridgeInner({ room, name }: { room: string; name: string }) {
       const status = liveNow.length > 0 ? "live" : p2p.joined ? "waiting" : "connecting";
       const peerName = names[0] ?? null;
       const openHuman = board ? friendSeatIds(board.players).filter((id) => !claimed.has(id)) : [];
-      // Keep the invite up while a human chair is still empty so 3–4 player
-      // tables can keep handing the same link around.
+      // Keep the invite up while a human chair is still empty so a full table
+      // (up to five people) can keep handing the same link around.
       const hideInvite = liveNow.length > 0 && cur.inviteOpen && openHuman.length === 0 && claimed.size > 0;
       if (cur.matchStatus === status && cur.matchPeerName === peerName && !hideInvite) return;
       setMatch({

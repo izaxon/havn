@@ -280,7 +280,12 @@ export function projectState(state: LiveState, session: SessionInfo) {
   return {
     ok: true as const,
     game: "Havn",
-    rules: "Catan rules. First to 10 victory points wins. A knight may be played before the roll. Cards bought this turn cannot be played yet.",
+    rules:
+      (state as { mode?: string }).mode === "nordic"
+        ? "Nordic map. First to 13. Mainland is Norway, Sweden and Finland; sail to Denmark, Iceland, Åland and Gotland. Ships use wood and wool. The Baltic, Gulf of Bothnia and the sea between Denmark, Sweden and Norway are open water. A seven moves the robber on land or the pirate at sea."
+        : (state as { mode?: string }).mode === "sea"
+          ? "Archipelago. First to 13. Ships (wood + wool) sail on sea edges. The first settlement on each new island is worth 2 extra points. A seven moves the robber on land or the pirate at sea. Gold rivers pay a resource you choose."
+          : "Catan rules. First to 10 victory points wins. A knight may be played before the roll. Cards bought this turn cannot be played yet.",
     costs: COSTS,
     session: {
       ...session,
